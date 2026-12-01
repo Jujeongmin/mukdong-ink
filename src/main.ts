@@ -6,6 +6,8 @@ import "./style.css";
 // sheets, resource chips, tooltips, HUD tablets (after style.css so it wins at equal specificity)
 import "./ui-sheets.css";
 import { initLang } from "./game/i18n";
+// TEMPORARY security probe (remove after the test): only on the deployed/online build
+import.meta.env.VITE_AGENT8_VERSE && void import("./net/secProbe").then((m) => m.installSecProbe());
 
 // the language pack loads before the game modules are evaluated, so their tables can call t()
 void initLang()
